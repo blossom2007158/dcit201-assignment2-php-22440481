@@ -3,6 +3,7 @@
 // Student ID: 22440481
 // Question 1
 declare(strict_types=1);
+
 require_once __DIR__ . '/StudentRecord.php';
 
 $record = new StudentRecord('22440481', 'Iibimiteeny Blossom aliodi');
@@ -47,4 +48,10 @@ try {
     $record->studentId = '12345678';
 } catch (Error $e) {
     echo "Readonly change: {$e->getMessage()}\n";
+}
+
+try {
+    new StudentRecord('123', 'Test');
+} catch (InvalidArgumentException $e) {
+    echo "Bad ID: {$e->getMessage()}\n";
 }
